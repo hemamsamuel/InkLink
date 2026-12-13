@@ -1,0 +1,25 @@
+{% extends "scheduling/base.html" %}
+
+{% block content %}
+<h1>My appointments</h1>
+{% if appointments %}
+  <table>
+    <tr><th>Tutor</th><th>When</th><th>Mode</th><th>Status</th><th></th></tr>
+    {% for appointment in appointments %}
+    <tr>
+      <td>{{ appointment.slot.tutor.username }}</td>
+      <td>{{ appointment.slot.start_time|date:"D M j, g:i A" }}</td>
+      <td>{{ appointment.get_mode_display }}</td>
+      <td>{{ appointment.get_status_display }}</td>
+      <td>
+        {% if appointment.status == "booked" %}
+          <a href="{% url 'cancel_appointment' appointment.id %}">Cancel</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p>You have no appointments yet. <a href="{% url 'home' %}">Find an open slot</a>.</p>
+{% endif %}
+{% endblock %}

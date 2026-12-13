@@ -1,0 +1,20 @@
+{% extends "scheduling/base.html" %}
+
+{% block content %}
+<h1>Open slots</h1>
+{% if open_slots %}
+  <table>
+    <tr><th>Tutor</th><th>Start</th><th>End</th><th></th></tr>
+    {% for slot in open_slots %}
+    <tr>
+      <td>{{ slot.tutor.username }}</td>
+      <td>{{ slot.start_time|date:"D M j, g:i A" }}</td>
+      <td>{{ slot.end_time|date:"g:i A" }}</td>
+      <td><a href="{% url 'book_slot' slot.id %}">Book</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p>No open slots right now.</p>
+{% endif %}
+{% endblock %}
